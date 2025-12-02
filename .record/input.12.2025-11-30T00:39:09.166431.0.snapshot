@@ -1,0 +1,13 @@
+{"version": 2, "width": 102, "height": 47, "timestamp": 1764491949, "idle_time_limit": 5.0, "env": {"SHELL": "/usr/bin/zsh", "TERM": "xterm-256color"}}
+[0.201191, "o", "\u001b[1m\u001b[7m%\u001b[27m\u001b[1m\u001b[0m                                                                                                     \r \r"]
+[0.20174, "o", "\u001b]2;cmpt201@8585a900dcf1:~/units/04-long-assignments/a12-preethi-ca\u0007\u001b]1;..12-preethi-ca\u0007"]
+[0.203047, "o", "\u001b]7;file://8585a900dcf1/home/cmpt201/units/04-long-assignments/a12-preethi-ca\u001b\\"]
+[0.212203, "o", "\r\u001b[0m\u001b[27m\u001b[24m\u001b[J\u001b[35m[recording] \u001b[34m~/units/04-long-assignments/a12-preethi-ca\u001b[32m❯\u001b[39m \u001b[K"]
+[0.212256, "o", "\u001b[?1h\u001b="]
+[0.212322, "o", "\u001b[?2004h"]
+[1.202768, "i", "l"]
+[1.208407, "o", "l"]
+[1.212801, "o", "\b\u001b[32ml\u001b[39m\b\u001b[32ml\u001b[39m\u001b[92ms\u001b[39m\b"]
+[1.432174, "i", "s"]
+[1.433363, "o", "\b\u001b[32ml\u001b[32ms\u001b[39m"]
+[1.555309, "i", "\r"]

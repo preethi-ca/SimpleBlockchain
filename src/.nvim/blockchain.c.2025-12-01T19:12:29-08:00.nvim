@@ -1,0 +1,75 @@
+#define _POSIX_C_SOURCE 199309L
+#include <stdio.h>
+#include <string.h>
+#include <time.h>
+#include "blockchain.h"
+
+
+const unsigned char zero[SHA256_DIGEST_LENGTH] = {0};
+
+void computeHash(struct block_core blk, unsigned char *hash) {
+}
+
+int bc_init(struct blockchain *bc, unsigned char difficulty[SHA256_DIGEST_LENGTH]) {
+
+  bc->count = 0;
+  memcpy(bc->difficulty, difficulty, SHA256_DIGEST_LENGTH); 
+  return 0;
+}
+
+int bc_add_block(struct blockchain *bc, const unsigned char data[DATA_SIZE]) {
+
+  struct block new_block;
+  new_block.core.index = bc->count;
+  memcpy(new_block.core.data, data, DATA_SIZE);
+  clock_gettime(CLOCK_REALTIME, &new_block.core.timestamp); 
+
+  if ( bc->count == 0) {
+    memset(new_block.core.p_hash, 0, SHA256_DIGEST_LENGTH);
+  } else {
+    memcpy(new_block.core.p_hash, bc->blocks[bc->count - 1].hash, SHA256_DIGEST_LENGTH);
+  }
+
+  new_block.core.nonce = 0;
+
+  while (1) {
+
+    computeHash(new_block.core, new_block.hash);
+    if (memcmp(new_block.hash, bc->difficulty, SHA256_DIGEST_LENGTH) < 0) 
+      break;
+
+    new_block.core.nonce++;
+
+    if (new_block.core.nonce == 0 ) {
+      return -1;
+    }
+  }
+
+  bc->blocks[bc->count] = new_block;
+  bc->count++;
+  return 0;
+}
+
+int bc_verify(struct blockchain *bc) {
+
+  for (int i=0;i<bc->count;i++) {
+
+    unsigned char hash[SHA256_DIGEST_LENGTH];
+
+    computeHash(bc->blocks[i].core, hash);
+    if (memcmp(bc->blocks[i].hash, hash, SHA256_DIGEST_LENGTH) ||
+        memcmp(bc->blocks[i].hash, bc->difficulty, SHA256_DIGEST_LENGTH) >= 0 )
+        return -1;
+
+    if (i==0) {
+      if (memcmp(bc->blocks[i].core.p_hash, zero, SHA256_DIGEST_LENGTH) != 0 )
+        return -1;
+    } else {
+      if (memcmp(bc->blocks[i].core.p_hash, bc->blocks[i-1].hash, SHA256_DIGEST_LENGTH) !=0 )
+        return -1;
+    }
+
+  }
+
+  return 0;
+}

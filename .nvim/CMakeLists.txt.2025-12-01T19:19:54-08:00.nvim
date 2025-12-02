@@ -1,0 +1,12 @@
+cmake_minimum_required(VERSION 3.14)
+
+project(
+  BlockChain
+  VERSION 1.0
+  DESCRIPTION "A12"
+  LANGUAGES C)
+
+file(GLOB SORUCES "src/*.c")
+add_executable(blockchain ${SOURCES})
+
+include_directories(include)
